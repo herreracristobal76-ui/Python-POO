@@ -3,19 +3,34 @@ from Transporte.horario import Horario
 
 class Transporte(Rutas, Horario):
 
-    def __init__(self, tipo="", codigo_r="", origen="", destino="", paradas_i="", codigo_h="", dia="", hora_salida=""):
-        super().__init__(codigo_r, origen, destino, paradas_i)
-        super().__init__(codigo_h, dia, hora_salida)
+    def __init__(self, tipo="", rutas=[], horarios=[]):
         self.__tipo = tipo
+        self.__rutas = rutas
+        self.__horarios = horarios
+        
 
     def __str__(self):
-        return f"Tipo de transporte :{self.__tipo} \n Rutas :{self.getcodigo_r()} {self.getorigen()} {self.getdestino()} {self.getparadas_i()} \n Horario :{self.getdia} {self.gethorario_salida}"
+        rutas_str = ", ".join([r.getcodigo_r() for r in self.__rutas])
+        horarios_str = ", ".join([f"{h.getdia()} {h.gethorario_salida()}" for h in self.__horarios])
+        return f"Transporte: {self.__tipo} \nRutas: {rutas_str} \nHorario: {horarios_str}"
 
     def gettipo(self):
         return self.__tipo
     
+    def getrutas(self):
+        return self.__rutas
+    
+    def gethorarios(self):
+        return self.__horarios
+    
     def settipo(self, tipo):
         self.__tipo = tipo
+
+    def setrutas(self, rutas):
+        self.__rutas = rutas
+
+    def sethorarios(self, horarios):
+        self.__horarios = horarios
 
         
     
